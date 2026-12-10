@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
   s.version      = package['version']
   s.summary      = "React Native Date Picker component for Android and iOS"
 
-  s.authors      = { "henninghall" => "henning.hall@hotmail.com" }
+  s.authors      = "Splicer97"
   s.homepage     = "https://github.com/Splicer97/react-native-date-picker"
   s.license      = package['license']
   s.platform     = :ios, "8.0"

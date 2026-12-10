@@ -1,4 +1,4 @@
-# React Native Date Picker [![npm](https://img.shields.io/npm/v/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker) [![npm](https://img.shields.io/npm/dm/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker)
+# React Native Date Picker [![npm](https://img.shields.io/npm/v/@splicer97/react-native-date-picker.svg)](https://www.npmjs.com/package/@splicer97/react-native-date-picker) [![npm](https://img.shields.io/npm/dm/@splicer97/react-native-date-picker.svg)](https://www.npmjs.com/package/@splicer97/react-native-date-picker)
 
 This project is a fork of [React Native Date Picker](https://github.com/henninghall/react-native-date-picker) by [Henning Hall](https://github.com/henninghall). Thank you, Henning, for creating and maintaining the original library.
 
@@ -58,13 +58,13 @@ The second option is to use the inlined picker. Place it in a View or a custom m
 
 ```sh
 # npm
-npm install react-native-date-picker
+npm install @splicer97/react-native-date-picker
 
 # yarn
-yarn add react-native-date-picker
+yarn add @splicer97/react-native-date-picker
 
 # pnpm
-pnpm add react-native-date-picker
+pnpm add @splicer97/react-native-date-picker
 ```
 
 2. Install pods (skip for expo projects)
@@ -92,7 +92,7 @@ If you're having troubles after following these steps, there might be a <a href=
 ```jsx
 import React, { useState } from 'react'
 import { Button } from 'react-native'
-import DatePicker from 'react-native-date-picker'
+import DatePicker from '@splicer97/react-native-date-picker'
 
 export default () => {
   const [date, setDate] = useState(new Date())
@@ -122,7 +122,7 @@ export default () => {
 
 ```jsx
 import React, { useState } from 'react'
-import DatePicker from 'react-native-date-picker'
+import DatePicker from '@splicer97/react-native-date-picker'
 
 export default () => {
   const [date, setDate] = useState(new Date())
@@ -172,7 +172,7 @@ This package supports React Native's new architecture (Fabric + Turbo Modules) f
 
 ## Linking
 
-This package supports automatic linking. Usually, the only thing you need to do is to install the package, the cocoapods dependencies (as described above). Then rebuild the project by running `react-native run-ios`, `react-native run-android` or start the build from within Xcode/Android Studio. If you're running a React Native version below 0.60 or your setup is having issues with automatic linking, you can run `npx react-native link react-native-date-picker` and rebuild. In some occations you'll have to manually link the package. Instructions in <a href="https://github.com/henninghall/react-native-date-picker/issues/40">this issue</a>.
+This package supports automatic linking. Usually, the only thing you need to do is to install the package, the cocoapods dependencies (as described above). Then rebuild the project by running `react-native run-ios`, `react-native run-android` or start the build from within Xcode/Android Studio. If you're running a React Native version below 0.60 or your setup is having issues with automatic linking, you can run `npx react-native link @splicer97/react-native-date-picker` and rebuild. In some occations you'll have to manually link the package. Instructions in <a href="https://github.com/henninghall/react-native-date-picker/issues/40">this issue</a>.
 
 ## FAQ
 

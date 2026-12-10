@@ -36,15 +36,19 @@ The second option is to use the inlined picker. For instance in a view or a cust
 
 ## Installation
 
-See <a href="https://github.com/henninghall/react-native-date-picker">github page</a> for installation instructions.
+```sh
+npm install @splicer97/react-native-date-picker
+```
+
+See the [installation guide](https://github.com/Splicer97/react-native-date-picker#installation) for the native setup steps.
 
 ## Documentation
 
-See <a href="https://github.com/henninghall/react-native-date-picker">github page</a> for documentation and more info.
+See <a href="https://github.com/Splicer97/react-native-date-picker">GitHub</a> for documentation and more info.
 
 ## Examples
 
-See <a href="https://github.com/henninghall/react-native-date-picker">github page</a> for code examples.
+See <a href="https://github.com/Splicer97/react-native-date-picker">GitHub</a> for code examples.
 
 ## Modes
 
