@@ -282,7 +282,3 @@ Set mode property to `time` to show the time picker:
 ## About
 
 React Native Date Picker is a cross platform component for iOS and Android. It uses native code from respective platform to get the genuine look and feel the users expect. A strong motivation for creating this picker was the datetime mode on Android. It's quite unique for the platform and avoids two different picker popups, which normally is necessary. Instead, this datetime mode requires fewer user actions and enables a great user-experience.
-
-## Support this package!
-
-If you like this package, consider [becoming a sponsor](https://github.com/sponsors/henninghall) 🩷
