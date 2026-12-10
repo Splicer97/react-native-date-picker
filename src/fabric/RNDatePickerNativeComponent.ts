@@ -9,6 +9,7 @@ import codegenNativeComponent from 'react-native/Libraries/Utilities/codegenNati
 
 type DateEvent = {
   timestamp: Double
+  spinning?: boolean
 }
 
 export interface NativeProps extends ViewProps {
@@ -19,6 +20,7 @@ export interface NativeProps extends ViewProps {
   minuteInterval?: Int32
   mode?: WithDefault<'date' | 'time' | 'datetime', 'datetime'>
   onChange: BubblingEventHandler<DateEvent>
+  observeWheelMotion?: boolean
 
   // Type has to be string to allow null/undefined as value.
   // For timezoneOffset, undefined and 0 means different things. 0 means GMT and undefined means device timezone.

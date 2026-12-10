@@ -52,7 +52,6 @@ export interface DatePickerProps extends ViewProps {
    * It can be used to disable a confirm button until a spinner comes to a total stop
    * to ensure the expected date is being selected.
    *
-   * Android only.
    */
   onStateChange?: (state: 'spinning' | 'idle') => void
 

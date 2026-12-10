@@ -7,19 +7,26 @@ const NativeComponent = getNativeComponent()
 
 /** @type {React.FC<PlatformPickerProps>} */
 export const DatePickerIOS = (props) => {
+  const { onDateChange, onStateChange } = props
   const onChange = useCallback(
-    /** @param {{ nativeEvent: { timestamp: string } }} event */
+    /** @param {{ nativeEvent: { timestamp: number, spinning?: boolean } }} event */
     (event) => {
-      const nativeTimeStamp = event.nativeEvent.timestamp
-      if (props.onDateChange) props.onDateChange(new Date(nativeTimeStamp))
+      const { timestamp, spinning } = event.nativeEvent
+      if (spinning) {
+        onStateChange?.('spinning')
+        return
+      }
+      onDateChange?.(new Date(timestamp))
+      onStateChange?.('idle')
     },
-    [props]
+    [onDateChange, onStateChange]
   )
 
   /** @type {NativeProps}  */
   const modifiedProps = {
     ...props,
     onChange,
+    observeWheelMotion: onStateChange != null,
     style: [styles.datePickerIOS, props.style],
     date: props.date ? props.date.toISOString() : undefined,
     locale: props.locale ? props.locale : undefined,

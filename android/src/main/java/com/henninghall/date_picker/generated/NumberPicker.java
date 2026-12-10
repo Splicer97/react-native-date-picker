@@ -1099,6 +1099,10 @@ public class NumberPicker extends LinearLayout {
         return false;
     }
 
+    protected boolean hasActiveScrollAnimation() {
+        return !mFlingScroller.isFinished() || !mAdjustScroller.isFinished();
+    }
+
     @Override
     public void computeScroll() {
         Scroller scroller = mFlingScroller;

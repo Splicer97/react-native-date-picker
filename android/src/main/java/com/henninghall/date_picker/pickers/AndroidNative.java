@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 
@@ -27,6 +28,20 @@ public class AndroidNative extends NumberPicker implements Picker {
     private boolean isAnimating;
     private final Handler handler = new Handler();
     private boolean spinning;
+
+    private final Runnable finishScroll = new Runnable() {
+        @Override
+        public void run() {
+            if (internalSpinState != SCROLL_STATE_IDLE || isAnimating || hasActiveScrollAnimation()) {
+                postOnAnimation(this);
+                return;
+            }
+
+            spinning = false;
+            onValueChangedListener.onValueChange();
+            onValueChangedListener.onSpinnerStateChange();
+        }
+    };
 
     public AndroidNative(Context context) {
         super(context);
@@ -154,7 +169,7 @@ public class AndroidNative extends NumberPicker implements Picker {
             public void run() {
                 changeValueByOne(self, increment);
                 if (isLast) {
-                    sendEventIn500ms();
+                    sendEventWhenSettled();
                 }
             }
         }, ms);
@@ -180,7 +195,7 @@ public class AndroidNative extends NumberPicker implements Picker {
                 // to send event during scrolling we make sure wheel is still. This particular
                 // case happens when wheel is tapped, not scrolled.
                 if(internalSpinState == SCROLL_STATE_IDLE) {
-                    sendEventIn500ms();
+                    sendEventWhenSettled();
                 }
             }
         });
@@ -201,25 +216,32 @@ public class AndroidNative extends NumberPicker implements Picker {
     private void sendEventIfStopped(int nextState){
         boolean stoppedScrolling = internalSpinState != SCROLL_STATE_IDLE && nextState == SCROLL_STATE_IDLE;
         if (stoppedScrolling) {
-            sendEventIn500ms();
+            sendEventWhenSettled();
         }
     }
 
-    private void sendEventIn500ms(){
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                spinning = false;
-                onValueChangedListener.onValueChange();
-                onValueChangedListener.onSpinnerStateChange();
-            }
-            // the delay make sure the wheel has stopped before sending the value change event
-        }, 500);
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        boolean handled = super.onTouchEvent(event);
+        // Tapping a neighboring value can start an animation without changing the scroll state.
+        if (onValueChangedListener != null && internalSpinState == SCROLL_STATE_IDLE
+                && hasActiveScrollAnimation()) {
+            sendEventWhenSettled();
+        }
+        return handled;
+    }
+
+    private void sendEventWhenSettled() {
+        spinning = true;
+        onValueChangedListener.onSpinnerStateChange();
+        removeCallbacks(finishScroll);
+        postOnAnimation(finishScroll);
     }
 
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        removeCallbacks(finishScroll);
         handler.removeCallbacksAndMessages(null);
     }
 }

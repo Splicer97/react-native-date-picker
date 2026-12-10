@@ -1,7 +1,7 @@
 #import "RNDatePicker.h"
 
 #ifdef RCT_NEW_ARCH_ENABLED
-#import "RCTConvert.h"
+#import <React/RCTConvert.h>
 #import <React/RCTConversions.h>
 #import <react/renderer/components/RNDatePickerSpecs/ComponentDescriptors.h>
 #import <react/renderer/components/RNDatePickerSpecs/EventEmitters.h>
@@ -12,9 +12,9 @@
 using namespace facebook::react;
 
 #else
-#import "RCTUtils.h"
-#import "UIView+React.h"
-#import "RCTComponent.h"
+#import <React/RCTUtils.h>
+#import <React/UIView+React.h>
+#import <React/RCTComponent.h>
 #endif
 
 
@@ -64,6 +64,7 @@ NSDate* iso8601StringToNSDate(const std::string &iso8601String) {
         _props = defaultProps;
         
         _picker = [[DatePicker alloc] initWithFrame:_view.bounds];
+        [self observeWheelState:_picker];
         [_picker setup];
         
         [_picker addTarget:self action:@selector(didChange:)
@@ -80,6 +81,7 @@ NSDate* iso8601StringToNSDate(const std::string &iso8601String) {
 {
     if ((self = [super initWithFrame:frame])) {
         [self setup];
+        [self observeWheelState:self];
         [self addTarget:self action:@selector(didChange)
        forControlEvents:UIControlEventValueChanged];
         _reactMinuteInterval = 1;
@@ -88,6 +90,33 @@ NSDate* iso8601StringToNSDate(const std::string &iso8601String) {
 }
 #endif
 
+
+- (void)observeWheelState:(DatePicker *)picker
+{
+    __weak RNDatePicker *weakSelf = self;
+    picker.onWheelStateChange = ^(BOOL spinning) {
+        [weakSelf emitPickerChangeWithSpinning:spinning];
+    };
+}
+
+- (void)emitPickerChangeWithSpinning:(BOOL)spinning
+{
+#ifdef RCT_NEW_ARCH_ENABLED
+    if (!_eventEmitter) return;
+    std::static_pointer_cast<const RNDatePickerEventEmitter>(_eventEmitter)
+        ->onChange(RNDatePickerEventEmitter::OnChange{
+            .timestamp = _picker.date.timeIntervalSince1970 * 1000.0,
+            .spinning = static_cast<bool>(spinning)
+        });
+#else
+    if (_onChange) {
+        _onChange(@{
+            @"timestamp": @(self.date.timeIntervalSince1970 * 1000.0),
+            @"spinning": @(spinning)
+        });
+    }
+#endif
+}
 
 RCT_NOT_IMPLEMENTED(- (instancetype)initWithCoder:(NSCoder *)aDecoder)
 
@@ -152,12 +181,12 @@ RCT_NOT_IMPLEMENTED(- (instancetype)initWithCoder:(NSCoder *)aDecoder)
     }
     
     [super updateProps:props oldProps:oldProps];
+    _picker.observeWheelMotion = newViewProps.observeWheelMotion;
 }
 
 -(void)didChange:(RNDatePicker *)sender
 {
-    std::dynamic_pointer_cast<const RNDatePickerEventEmitter>(_eventEmitter)
-    ->onChange(RNDatePickerEventEmitter::OnChange{ .timestamp = _picker.date.timeIntervalSince1970 * 1000.0f });
+    if (!_picker.isWheelInteractionActive) [self emitPickerChangeWithSpinning:NO];
 }
 
 
@@ -169,9 +198,7 @@ Class<RCTComponentViewProtocol> RNDatePickerCls(void)
 #else
 - (void)didChange
 {
-    if (_onChange) {
-        _onChange(@{ @"timestamp": @(self.date.timeIntervalSince1970 * 1000.0) });
-    }
+    if (!self.isWheelInteractionActive) [self emitPickerChangeWithSpinning:NO];
 }
 
 - (void)setDatePickerMode:(UIDatePickerMode)datePickerMode

@@ -3,7 +3,7 @@
 #import <React/RCTViewManager.h>
 
 #import "RNDatePickerManager.h"
-#import "RCTConvert.h"
+#import <React/RCTConvert.h>
 #import "DatePicker.h"
 #import "RNDatePicker.h"
 
@@ -19,6 +19,12 @@ RCT_ENUM_CONVERTER(UIDatePickerMode, (@{
 @end
 
 @implementation RNDatePickerManager
+
+#ifdef RCT_NEW_ARCH_ENABLED
+- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:(const facebook::react::ObjCTurboModule::InitParams &)params {
+  return std::make_shared<facebook::react::NativeRNDatePickerSpecJSI>(params);
+}
+#endif
 
 RCT_EXPORT_MODULE(RNDatePicker)
 
@@ -75,6 +81,7 @@ RCT_CUSTOM_VIEW_PROPERTY(maximumDate, id, DatePicker)
 
 RCT_EXPORT_VIEW_PROPERTY(minuteInterval, NSInteger)
 RCT_EXPORT_VIEW_PROPERTY(onChange, RCTBubblingEventBlock)
+RCT_EXPORT_VIEW_PROPERTY(observeWheelMotion, BOOL)
 RCT_REMAP_VIEW_PROPERTY(mode, datePickerMode, UIDatePickerMode)
 
 RCT_CUSTOM_VIEW_PROPERTY(timeZoneOffsetInMinutes, NSString, DatePicker)

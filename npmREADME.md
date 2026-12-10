@@ -1,5 +1,7 @@
 # React Native Date Picker
 
+This project is a fork of [React Native Date Picker](https://github.com/henninghall/react-native-date-picker) by [Henning Hall](https://github.com/henninghall). Thank you, Henning, for creating and maintaining the original library.
+
 A cross platform <a href="https://github.com/henninghall/react-native-date-picker" title="React Native Date Pickers">react native date picker</a> component for android and ios. It includes 3 different modes: date, time, and datetime. The date picker is customizable and has multiple language support.
 
 ## Modal

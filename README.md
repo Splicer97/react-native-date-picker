@@ -1,5 +1,7 @@
 # React Native Date Picker [![npm](https://img.shields.io/npm/v/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker) [![npm](https://img.shields.io/npm/dm/react-native-date-picker.svg)](https://www.npmjs.com/package/react-native-date-picker)
 
+This project is a fork of [React Native Date Picker](https://github.com/henninghall/react-native-date-picker) by [Henning Hall](https://github.com/henninghall). Thank you, Henning, for creating and maintaining the original library.
+
 This is a React Native Date Picker with following main features:
 
 📱&nbsp; Supports iOS, Android and Expo<br>
@@ -7,49 +9,6 @@ This is a React Native Date Picker with following main features:
 🌍&nbsp; Various languages<br>
 🎨&nbsp; Customizable<br>
 🖼&nbsp; Modal or Inlined<br>
-
-## Sponsors
-
-Thanks to the sponsors 🩷
-
-<table border="1">
-  <tr align="center">
-    <td>
-    <a href="https://github.com/expo">
-    <img height="75" src="https://avatars.githubusercontent.com/u/12504344?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/nordicbraintech">
-    <img height="75" src="https://avatars.githubusercontent.com/u/54108407?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/moraex">
-    <img height="75" src="https://avatars.githubusercontent.com/u/10748945?v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/hesenger">
-    <img height="75" src="https://avatars.githubusercontent.com/u/192213?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/hamxahussain">
-    <img height="75" src="https://avatars.githubusercontent.com/u/72290128?s=200&v=4"  /></a>
-    </td>
-    <td>
-    <a href="https://github.com/lepadatumihail">
-    <img height="75" src="https://avatars.githubusercontent.com/u/87653737?s=200&v=4"  /></a>
-    </td>
-  </tr>
-  <tr align="center">
-    <td><b>Expo</b></td>
-    <td><b>Nordic Brain Tech</b></td>
-    <td><b>moraex</b></td>
-    <td><b>hesenger</b></td>
-    <td><b>hamxahussain</b></td>
-    <td><b>lepadatumihail</b></td>
-  </tr>
-</table>
-
-[Become a sponsor](https://github.com/sponsors/henninghall)
 
 ## Modal
 
@@ -195,7 +154,7 @@ export default () => {
 | `cancelText`              | Modal only: Cancel button text.                                                                                                                                                                                                                                                                                       |
 | `buttonColor`             | Color of the confirm and cancel buttons. (android modal only)                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                | <img src="docs/button-colors.png" alt="date picker button colors on android" width="200px" />                                                                                                                                                                                                      |
 | `dividerColor`            | Color of the divider / separator. (android only)                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                | <img src="docs/divider-color.png" alt="react native date picker divider separator color" width="200px" />                                                                                                                                                                                          |
-| `onStateChange`           | Spinner state change handler. Triggered on changes between "idle" and "spinning" state (Android inline only)                                                                                                                                                                                                          |
+| `onStateChange`           | Spinner state change handler. Triggered on changes between "idle" and "spinning" state (inline on Android and iOS)                                                                                                                                                                                                          |
 
 ## Font size
 
